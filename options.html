@@ -1,0 +1,73 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Chess Retextured</title>
+<style>
+:root{--bg:#1f1e1b;--card:#2c2b28;--line:#3d3b37;--text:#eee;--mut:#a8a69f;--acc:#81b64c}
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;max-width:820px;margin:0 auto;padding:32px 20px;background:var(--bg);color:var(--text)}
+h1{margin:0 0 4px;font-size:26px}
+.sub{color:var(--mut);margin:0 0 24px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}
+h2{margin:0 0 14px;font-size:16px}
+h3{margin:14px 0 8px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.slot{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center;font-size:12px;position:relative}
+.slot img{width:56px;height:56px;object-fit:contain;display:block;margin:6px auto;background:repeating-conic-gradient(#3a3935 0 25%,#2c2b28 0 50%) 0 0/12px 12px;border-radius:6px}
+.slot input{display:none}
+.slot .x{position:absolute;top:4px;right:6px;cursor:pointer;color:var(--mut);font-size:14px;line-height:1}
+.slot .x:hover{color:#e66}
+.btn{display:inline-block;padding:7px 12px;border-radius:8px;background:var(--line);color:var(--text);border:0;cursor:pointer;font-size:13px}
+.btn:hover{background:#4a4843}
+.btn.main{background:var(--acc);color:#111;font-weight:600}
+.btn.danger:hover{background:#a33}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#boardPrev{width:110px;height:110px;object-fit:cover;border-radius:8px;background:#555;border:1px solid var(--line)}
+.colors label{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13px}
+input[type=color]{width:38px;height:30px;border:0;background:none;padding:0;cursor:pointer}
+footer{display:flex;justify-content:flex-end}
+@media(max-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+<h1>Chess Retextured</h1>
+<p class="sub">Custom pieces and boards for chess.com and lichess. Changes save automatically.</p>
+
+<section>
+  <h2>Skin</h2>
+  <div class="row">
+    <select id="skinSel" class="btn"></select>
+    <input id="skinName" class="btn" maxlength="40" placeholder="Skin name" style="width:180px">
+    <button class="btn main" id="newSkin">New</button>
+    <button class="btn" id="dupSkin">Duplicate</button>
+    <button class="btn danger" id="delSkin">Delete</button>
+  </div>
+</section>
+
+<section>
+  <h2>Pieces</h2>
+  <h3>White</h3><div class="grid" id="pw"></div>
+  <h3>Black</h3><div class="grid" id="pb"></div>
+</section>
+
+<section>
+  <h2>Board</h2>
+  <div class="row">
+    <img id="boardPrev">
+    <div>
+      <label class="btn main">Choose image<input type="file" id="boardFile" accept="image/*" hidden></label>
+      <button class="btn" id="boardClear">Remove</button>
+    </div>
+    <div class="row colors">
+      <label>Light <input type="color" id="light"></label>
+      <label>Dark <input type="color" id="dark"></label>
+      <label><input type="checkbox" id="useColors"> Use colors</label>
+    </div>
+  </div>
+</section>
+
+<footer style="justify-content:space-between">
+  <div class="row">
+    <button class="btn main" id="exportBtn">Export skin</button>
+    <label class="btn">Import skin<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+  </div>
+  <button class="btn danger" id="reset">Clear this skin</button>
+</footer>
+<script src="options.js"></script>
